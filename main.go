@@ -112,12 +112,10 @@ func moveFile(src string) {
 	now := time.Now()
 
 	destFolder := filepath.Join(
-		watchFolder,
-		now.Format("2006"),
-		now.Format("01-January"),
-		now.Format("02"),
-		category,
-	)
+    watchFolder,
+    now.Format("2006-01-02"),
+    category,
+)
 
 	if err := os.MkdirAll(destFolder, os.ModePerm); err != nil {
 		log.Println(err)
@@ -199,3 +197,4 @@ func uniqueName(path string) string {
 		}
 	}
 }
+
